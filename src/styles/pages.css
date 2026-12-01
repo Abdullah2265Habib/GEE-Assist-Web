@@ -456,6 +456,160 @@ main:focus {
   line-height: 1.6;
 }
 
+/* Eye-catching ✕ old-way / ✓ new-way markers. */
+.why-old::before {
+  content: "✕";
+  color: var(--error);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.why-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.why-card h3::before {
+  content: "✓";
+  color: var(--leaf);
+  font-weight: 800;
+  font-size: 0.9em;
+}
+
+.why-card {
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.why-card:hover {
+  border-color: var(--leaf);
+  transform: translateY(-2px);
+}
+
+/* Comparison table ------------------------------------------------------- */
+
+.compare-block {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.compare-title {
+  font-size: var(--text-xl);
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.compare-sub {
+  color: var(--text);
+  margin: 0 0 20px;
+  max-width: 62ch;
+}
+
+.compare-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.compare-wrap:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+.compare {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.compare th,
+.compare td {
+  padding: 14px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare thead th {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  vertical-align: bottom;
+  border-bottom: 2px solid var(--border-strong);
+}
+
+/* First column: the capability labels, left-aligned and pinned while scrolling. */
+.compare th[scope="row"] {
+  text-align: left;
+  color: var(--ink);
+  font-weight: 500;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  min-width: 220px;
+}
+
+.compare thead th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+
+/* The GEE-Assist column stands out. */
+.compare .is-us {
+  background: color-mix(in srgb, var(--leaf) 12%, var(--surface));
+}
+
+.compare thead th.is-us {
+  color: var(--leaf);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  border-bottom-color: var(--leaf);
+}
+
+.compare tbody tr:last-child th,
+.compare tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cmp-mark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.cmp-yes {
+  color: var(--leaf);
+}
+
+.cmp-no {
+  color: var(--subtle);
+}
+
+.cmp-part {
+  color: var(--star);
+}
+
+.cmp-note {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.compare-foot {
+  margin: 14px 0 0;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  max-width: 76ch;
+}
+
 @media (max-width: 720px) {
   .why-grid {
     grid-template-columns: 1fr;

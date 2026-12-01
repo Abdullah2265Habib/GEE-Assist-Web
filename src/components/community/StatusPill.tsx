@@ -22,28 +22,16 @@ export function FeedbackStatusPill({
   appVersion?: string | null;
   isAdmin?: boolean;
 }) {
-  // For non-admins, hide the open / received status badge completely
+  // Non-admins don't see the "Received" (open) badge — but still see the app version if present.
   if (status === "open" && !isAdmin) {
-  // If appVersion is present, always show it as a badge (e.g. "v1.0.0")
-  if (appVersion) {
-    return <span className="pill">{`v${appVersion}`}</span>;
-  }
-  // If there's no appVersion, only show "Received" badge if admin
-  if (status === "open") {
-    if (isAdmin) {
-      return <span className="pill">Received</span>;
+    if (appVersion) {
+      return <span className="pill">{`v${appVersion}`}</span>;
     }
     return null;
   }
   const s = FEEDBACK[status];
-  const label =
-    status === "open"
-      ? appVersion
-        ? `v${appVersion}`
-        : "Received"
-      : s.label;
+  const label = status === "open" ? (appVersion ? `v${appVersion}` : "Received") : s.label;
   return <span className={`pill ${s.cls}`}>{label}</span>;
-  return <span className={`pill ${s.cls}`}>{s.label}</span>;
 }
 
 export function SuggestionStatusPill({ status }: { status: SuggestionStatus }) {

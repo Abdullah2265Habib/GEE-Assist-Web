@@ -73,6 +73,34 @@ const WHY = [
   },
 ];
 
+/** Comparison with the usual ways people get data and results out of Earth Engine. */
+const COMPARE_COLS = ["GEE-Assist", "Earth Engine Code Editor", "geemap (Python)", "QGIS + GEE plugin"];
+
+type Mark = "yes" | "no" | "part";
+const COMPARE_ROWS: { feature: string; cells: { m: Mark; t?: string }[] }[] = [
+  { feature: "No coding required", cells: [{ m: "yes" }, { m: "no", t: "JavaScript" }, { m: "no", t: "Python" }, { m: "part", t: "setup" }] },
+  { feature: "Plain-language requests", cells: [{ m: "yes" }, { m: "no" }, { m: "no" }, { m: "no" }] },
+  { feature: "Large areas to disk, resumable", cells: [{ m: "yes" }, { m: "no", t: "48 MB · Drive" }, { m: "part", t: "scripted" }, { m: "part" }] },
+  { feature: "Analysis on your own GPU / CPU", cells: [{ m: "yes" }, { m: "no", t: "cloud only" }, { m: "part", t: "you code it" }, { m: "yes" }] },
+  { feature: "AI explanation of the result", cells: [{ m: "yes" }, { m: "no" }, { m: "no" }, { m: "no" }] },
+  { feature: "One-click PDF report", cells: [{ m: "yes" }, { m: "no" }, { m: "no" }, { m: "part", t: "manual" }] },
+  { feature: "Packaged Windows app", cells: [{ m: "yes" }, { m: "no", t: "web" }, { m: "no", t: "notebook" }, { m: "yes" }] },
+  { feature: "Free & open source", cells: [{ m: "yes", t: "GPLv3" }, { m: "part", t: "free" }, { m: "yes" }, { m: "yes" }] },
+];
+
+const MARK_LABEL: Record<Mark, string> = { yes: "Yes", no: "No", part: "Partly" };
+const MARK_GLYPH: Record<Mark, string> = { yes: "✓", no: "✕", part: "~" };
+
+function CmpMark({ m, t }: { m: Mark; t?: string }) {
+  return (
+    <span className={`cmp-mark cmp-${m}`}>
+      <span aria-hidden="true">{MARK_GLYPH[m]}</span>
+      <span className="visually-hidden">{MARK_LABEL[m]}</span>
+      {t && <span className="cmp-note">{t}</span>}
+    </span>
+  );
+}
+
 const STEPS = [
   {
     title: "Describe what you need",
@@ -177,6 +205,43 @@ export default function Home() {
                 <p className="why-body">{item.body}</p>
               </article>
             ))}
+          </div>
+
+          <div className="compare-block">
+            <h3 className="compare-title">The same job, done four ways</h3>
+            <p className="compare-sub">
+              Getting imagery out of Earth Engine and into a finished result — compared with the tools people use today.
+            </p>
+            <div className="compare-wrap" role="region" aria-label="Feature comparison" tabIndex={0}>
+              <table className="compare">
+                <thead>
+                  <tr>
+                    <th scope="col">Capability</th>
+                    {COMPARE_COLS.map((c, i) => (
+                      <th scope="col" key={c} className={i === 0 ? "is-us" : ""}>
+                        {c}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARE_ROWS.map((row) => (
+                    <tr key={row.feature}>
+                      <th scope="row">{row.feature}</th>
+                      {row.cells.map((cell, i) => (
+                        <td key={i} className={i === 0 ? "is-us" : ""}>
+                          <CmpMark m={cell.m} t={cell.t} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="compare-foot">
+              Comparisons reflect each tool's out-of-the-box workflow. Earth Engine, geemap and QGIS are capable tools in
+              their own right — GEE-Assist just removes the code, the quotas and the glue work in between.
+            </p>
           </div>
         </div>
       </section>
