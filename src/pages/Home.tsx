@@ -49,6 +49,30 @@ function AreaReadout({ area }: { area: SelectedArea | null }) {
   );
 }
 
+/** The problem, and what GEE-Assist does that the Earth Engine Code Editor and other tools don't. */
+const WHY = [
+  {
+    old: "Earth Engine is a code editor.",
+    title: "No code, ever",
+    body: "Describe the data in plain words, fill a form, or type a command. GEE-Assist understands places, dates, datasets and analyses — so you never write a line of JavaScript or Python.",
+  },
+  {
+    old: "Exports cap at 48 MB and land in Google Drive.",
+    title: "Data on your disk, not the cloud",
+    body: "GEE-Assist splits the request into chunks, fetches eight at a time, retries, merges and resumes after a restart — straight into your project folder. A whole city fits, not just a tile.",
+  },
+  {
+    old: "Analysis runs on a shared cloud quota.",
+    title: "Analysis on your own machine",
+    body: "The 79 indices and methods run on your NVIDIA GPU, or the CPU, with no quota and no queue. Your imagery never leaves your computer.",
+  },
+  {
+    old: "Other tools stop at a GeoTIFF.",
+    title: "An answer, not just a raster",
+    body: "GEE-Assist asks the AI to read the result and explain what it shows, then writes it up as an A4 PDF report — pictures, colour bars and tables — all kept in one project.",
+  },
+];
+
 const STEPS = [
   {
     title: "Describe what you need",
@@ -91,9 +115,10 @@ export default function Home() {
               Satellite data, asked for in <span className="hero-accent">plain words</span>.
             </h1>
             <p className="lede">
-              GEE-Assist is a Windows app for Google Earth Engine. Describe the imagery you need, check the form it fills
-              in, and get a GeoTIFF on your disk. Then analyse it on your own computer, ask the AI what it shows and turn
-              the answer into a PDF report. No code editor and no scripts.
+              Google Earth Engine's imagery normally takes JavaScript, cloud quotas and 48&nbsp;MB exports to reach.
+              GEE-Assist is a Windows app that skips all of it: describe what you need in plain words, and it downloads
+              the GeoTIFF straight to your disk, analyses it on your own computer, and turns the result into an
+              AI-written PDF report. No code editor, no scripts.
             </p>
             <div className="btn-row">
               <a className="btn btn-primary btn-lg" href={DOWNLOAD_URL}>
@@ -129,6 +154,29 @@ export default function Home() {
               <Globe onSelect={setArea} />
             </Suspense>
             <AreaReadout area={area} />
+          </div>
+        </div>
+      </section>
+
+      <section className="section why-section" aria-labelledby="why-title">
+        <div className="container">
+          <div className="section-intro why-intro">
+            <p className="why-eyebrow">The problem &amp; what makes GEE-Assist different</p>
+            <h2 id="why-title">Earth Engine holds the data. Getting it out is the hard part.</h2>
+            <p className="lede">
+              Google Earth Engine gives free access to decades of satellite imagery, but getting a single city out means
+              learning JavaScript or Python, working around a 48&nbsp;MB export cap, stitching tiles by hand, and
+              waiting on cloud quotas. GEE-Assist replaces that entire workflow with one desktop app.
+            </p>
+          </div>
+          <div className="why-grid">
+            {WHY.map((item) => (
+              <article key={item.title} className="why-card">
+                <p className="why-old">{item.old}</p>
+                <h3>{item.title}</h3>
+                <p className="why-body">{item.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

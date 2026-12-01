@@ -398,3 +398,66 @@ main:focus {
 .story + .section {
   border-top: 0;
 }
+
+/* Problem & Novelty (above the orbit story) ------------------------------ */
+
+.why-section {
+  background: var(--surface);
+}
+
+.why-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--leaf);
+  margin: 0 0 10px;
+}
+
+.why-intro .lede {
+  max-width: 66ch;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+}
+
+.why-card {
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.why-old {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.why-card h3 {
+  font-size: var(--text-lg);
+  color: var(--ink);
+  margin: 4px 0 0;
+}
+
+.why-body {
+  font-size: var(--text-sm);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
