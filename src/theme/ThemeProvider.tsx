@@ -3,15 +3,18 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 /** The three themes the desktop app offers in View → Theme, plus five website-only ones. */
 export type ThemeName = "light" | "dark-green" | "dark-grey" | "earth" | "navy" | "midnight" | "seal-crimson" | "ocean-teal";
 
+export const LOGO_LIGHT = "/media/GEE%20Assist%20Earth%20Satellite%20Logo%20Light.png";
+export const LOGO_DARK = "/media/Gee%20Assist%20Orbit%20Logo%20Dark.png";
+
 export const THEMES: { name: ThemeName; label: string; icon: string; inApp: boolean }[] = [
-  { name: "light", label: "Light", icon: "/media/icon-light-64.png", inApp: true },
-  { name: "dark-green", label: "Dark blue-green", icon: "/media/icon-dark-green-64.png", inApp: true },
-  { name: "dark-grey", label: "Dark grey", icon: "/media/icon-dark-grey-64.png", inApp: true },
-  { name: "earth", label: "Ocean, forest & sand", icon: "/media/icon-light-64.png", inApp: false },
-  { name: "navy", label: "Navy & sand", icon: "/media/icon-dark-green-64.png", inApp: false },
-  { name: "midnight", label: "Midnight, electric blue & cantaloupe", icon: "/media/icon-dark-green-64.png", inApp: false },
-  { name: "seal-crimson", label: "Seal, navy & crimson", icon: "/media/icon-dark-green-64.png", inApp: false },
-  { name: "ocean-teal", label: "Ocean teal, court blue & lime", icon: "/media/icon-dark-green-64.png", inApp: false },
+  { name: "light", label: "Light", icon: LOGO_LIGHT, inApp: true },
+  { name: "dark-green", label: "Dark blue-green", icon: LOGO_DARK, inApp: true },
+  { name: "dark-grey", label: "Dark grey", icon: LOGO_DARK, inApp: true },
+  { name: "earth", label: "Ocean, forest & sand", icon: LOGO_LIGHT, inApp: false },
+  { name: "navy", label: "Navy & sand", icon: LOGO_DARK, inApp: false },
+  { name: "midnight", label: "Midnight, electric blue & cantaloupe", icon: LOGO_DARK, inApp: false },
+  { name: "seal-crimson", label: "Seal, navy & crimson", icon: LOGO_DARK, inApp: false },
+  { name: "ocean-teal", label: "Ocean teal, court blue & lime", icon: LOGO_DARK, inApp: false },
 ];
 
 const THEME_NAMES = THEMES.map((t) => t.name) as string[];

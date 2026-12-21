@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/AuthProvider";
-import { useTheme, THEMES } from "../../theme/ThemeProvider";
+import { useTheme, THEMES, LOGO_LIGHT } from "../../theme/ThemeProvider";
 import ThemeSwitcher from "./ThemeSwitcher";
 
 const NAV = [
@@ -97,7 +97,7 @@ export default function Header() {
   const { theme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const icon = THEMES.find((t) => t.name === theme)?.icon ?? "/media/icon-light-64.png";
+  const icon = THEMES.find((t) => t.name === theme)?.icon ?? LOGO_LIGHT;
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
