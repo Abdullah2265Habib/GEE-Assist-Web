@@ -140,13 +140,14 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>
-              Satellite data, asked for in <span className="hero-accent">plain words</span>.
+              Satellite answers, <span className="hero-accent">without writing code</span>.
             </h1>
             <p className="lede">
-              Google Earth Engine's imagery normally takes JavaScript, cloud quotas and 48&nbsp;MB exports to reach.
-              GEE-Assist is a Windows app that skips all of it: describe what you need in plain words, and it downloads
-              the GeoTIFF straight to your disk, analyses it on your own computer, and turns the result into an
-              AI-written PDF report. No code editor, no scripts.
+              Tracking floods, crop health, urban heat or land change shouldn't require a programmer. Getting usable
+              imagery from Google Earth Engine normally means writing scripts, working around small export limits and
+              stitching raw map files by hand. GEE-Assist turns that whole workflow into one plain-English request on
+              Windows: it downloads the full area to your PC, runs the analysis locally, and hands you a ready-to-share
+              PDF report.
             </p>
             <div className="btn-row">
               <a className="btn btn-primary btn-lg" href={DOWNLOAD_URL}>
